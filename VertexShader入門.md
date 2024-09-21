@@ -37,9 +37,10 @@ struct appdata_base {
 ```
 Shader "Custom/Chapter01"
 {
-
+    //shaderを書くところ（複数行かける）
     SubShader
     {
+       //shaderの中身
         Pass
         {
             Tags
@@ -49,9 +50,10 @@ Shader "Custom/Chapter01"
             LOD 100
             
             CGPROGRAM
+            //vertxt と fragmentの関数。勝手に呼び出される。
             #pragma vertex vert;
             #pragma fragment frag;
-
+            //便利な関数詰め合わせ
             #include "UnityCG.cginc"
 
             struct v2f
