@@ -1,4 +1,3 @@
-## Fragment Vertex  
 ![スクリーンショット 2023-07-23 022005](https://github.com/saitocastel1900/unity-shadergraph-demo/assets/96648305/6ec73f5a-db39-402d-9b2a-a75b6c9cf760)
 - v2fという構造体を定義。vertex to fragment の略  
 - vertexで処理したものをfragmentに渡す  
