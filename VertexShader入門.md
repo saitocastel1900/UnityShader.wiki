@@ -1,4 +1,5 @@
 ![スクリーンショット 2023-07-23 022005](https://github.com/saitocastel1900/unity-shadergraph-demo/assets/96648305/6ec73f5a-db39-402d-9b2a-a75b6c9cf760)
+## Vert（頂点情報を処理）=>Surf（オブジェクトの色を変える）=>Lighting（ライティング）  
 - v2fという構造体を定義。vertex to fragment の略  
 - vertexで処理したものをfragmentに渡す  
 - SV_POSITIONはセマンティックと呼ばれ、その変数が何に使われるかを示す。ここでは、Screen空間に変換されたオブジェクトの頂点座標  
