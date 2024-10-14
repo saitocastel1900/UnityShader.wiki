@@ -64,7 +64,6 @@ Shader "Unlit/DiffuseUnlitShader"
         }
     }
 }  
-![キャプチャ](https://github.com/user-attachments/assets/f9a50764-d09c-4c13-a917-721c5b02b230)
-
 
 ```  
+![キャプチャ](https://github.com/user-attachments/assets/f9a50764-d09c-4c13-a917-721c5b02b230)
