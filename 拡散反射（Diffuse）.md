@@ -1,5 +1,5 @@
-- ランベルトの余弦則から求める  
-- D = DR · DL · max(0, N · L)  
+- 物体に光源を反映させる手法  
+- ランベルトの余弦則から求める。D = DR · DL · max(0, N · L)  
 ```
 Shader "Unlit/DiffuseUnlitShader"
 {
