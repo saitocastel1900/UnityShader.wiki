@@ -14,3 +14,21 @@
 - サンプルのRenderData>RenderOjectsを見るとなにか追加されていますね。どうやらここでは、Opaque(不透明)な描画順のNotingレイヤーのオブジェクトに対して、Overridesの処理が実行されると。
 - Overridesでは、DpethTestをGreaterにしている。これは、キューブの前に遮蔽物があると深度値で表すとキューブ（1.0）で遮蔽物（0.1）のような感じで、深度値がキューブのほうが高くなることを利用して、遮蔽物を検知して描画しているみたい  
 <img width="453" alt="スクリーンショット 2025-01-29 13 20 29" src="https://github.com/user-attachments/assets/2ccf1204-5454-4a8a-abf7-419b0446e610" />  
+
+- 実はこのままだと画像のように、Player間のオブジェクトでもエフェクトが発生してしまうので直したい  
+<img width="108" alt="スクリーンショット 2025-01-29 15 54 47" src="https://github.com/user-attachments/assets/68f98ba7-4e08-4640-9f1d-1b10c3114544" />  
+
+1. まず、LayerMaskで映らないようにします    
+<img width="413" alt="スクリーンショット 2025-01-29 16 05 47" src="https://github.com/user-attachments/assets/6eebec3e-1352-4e7f-9b91-6fe7a9aaf42f" />  
+
+2. デプスバッファを書き込まないで、深度値比較でエフェクトを描画する。これで、隠れているところだけ、エフェクトが表示される    
+<img width="413" alt="スクリーンショット 2025-01-29 16 14 49" src="https://github.com/user-attachments/assets/e0ae0860-e16a-41ea-8f62-c5fd16786656" />
+<img width="108" alt="スクリーンショット 2025-01-29 16 04 49" src="https://github.com/user-attachments/assets/e82f9708-fba9-4e9f-9500-3885d6c903fa" />  
+- ちなみに囲んだままにすると、このようになります。これは、エフェクトが深度値テストで残ってしまうため、エフェクトの部分だけ何も描画されずに残ってしまうのです  
+<img width="108" alt="スクリーンショット 2025-01-29 16 05 11" src="https://github.com/user-attachments/assets/8cd4763c-8b7b-426e-bd33-94ed183b1c0f" />  
+
+3. 普通に書き込む。これでエフェクトを書き込み後、普通にキューブを描画することで、破綻を防ぐ。なので、描画の順番が重要で、全部書き込み＞エフェクトだとエフェクトが上書きするように書き込むため、破綻してしまう      
+<img width="413" alt="スクリーンショット 2025-01-29 16 14 57" src="https://github.com/user-attachments/assets/44745c75-8cac-4ad4-a05f-77149f233f8b" />
+<img width="108" alt="スクリーンショット 2025-01-29 16 05 21" src="https://github.com/user-attachments/assets/7f078b01-bfb2-41b9-bf56-bb4fcc6f5c22" />  
+
+
